@@ -2647,6 +2647,13 @@ def main() -> None:
     port = int(os.environ.get("PORT", 8000))
     mcp.settings.host = "0.0.0.0"
     mcp.settings.port = port
+    
+    # Permitir el dominio de Render en la protección de Host header
+    if hasattr(mcp.settings, "transport_security") and mcp.settings.transport_security is not None:
+        mcp.settings.transport_security.enable_dns_rebinding_protection = False
+        # Alternativa más estricta si prefieres solo permitir tu dominio:
+        # mcp.settings.transport_security.allowed_hosts = ["mcp-seace.onrender.com", "localhost:*", "127.0.0.1:*"]
+
     mcp.run(transport="streamable-http")
 
 
